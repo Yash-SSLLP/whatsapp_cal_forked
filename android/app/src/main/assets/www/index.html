@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Invite → Calendar</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header>
+    <h1>Invite&nbsp;→&nbsp;Calendar</h1>
+    <p class="tagline">Turn a WhatsApp invite into a calendar event — fully on your phone, no account, no internet needed.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label class="lbl" for="text">Paste or share an invite</label>
+      <textarea id="text" rows="5" placeholder="Forward or paste invite text here…
+e.g. Birthday party this Saturday 7pm at Hotel Taj, MG Road"></textarea>
+      <div class="btn-row">
+        <button id="parse" class="btn primary">Read invite</button>
+        <button id="clear" class="btn ghost">Clear</button>
+      </div>
+      <p class="hint">Works in English, Hinglish, Hindi and other Indian languages.</p>
+    </section>
+
+    <section id="result" class="panel hidden">
+      <div id="detect" class="detect"></div>
+
+      <div class="field">
+        <label class="lbl" for="f-title">Title</label>
+        <input id="f-title" type="text" />
+      </div>
+
+      <div class="field-2">
+        <div class="field">
+          <label class="lbl" for="f-date">Date <span id="need-date" class="need hidden">needs input</span></label>
+          <input id="f-date" type="date" />
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-time">Time <span id="need-time" class="need hidden">needs input</span></label>
+          <input id="f-time" type="time" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="f-loc">Location <span id="need-loc" class="need hidden">needs input</span></label>
+        <input id="f-loc" type="text" placeholder="Address or Google Maps link" />
+        <p id="loc-hint" class="hint hidden">This looked vague — add a full address or a Maps link so the event is useful.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="f-host">Host <span class="opt">(optional)</span></label>
+        <input id="f-host" type="text" />
+      </div>
+
+      <p class="reminders">⏰ Reminders set for 1 day &amp; 4 hours before.</p>
+
+      <div class="btn-row">
+        <button id="add" class="btn primary big">Add to Calendar</button>
+      </div>
+      <button id="add-web" class="btn link">Open in Google Calendar (web) instead</button>
+      <p id="msg" class="msg hidden"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nothing leaves your phone. No login, no server.</p>
+  </footer>
+
+  <script src="parser.bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
